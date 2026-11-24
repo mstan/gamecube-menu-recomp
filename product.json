@@ -1,0 +1,8 @@
+{
+  "name": "GameCube Menu Recomp",
+  "version": "0.1.0",
+  "release_channel": "preview",
+  "engine": "gcnllr",
+  "platform": "windows-x86_64",
+  "backend": "hle"
+}
