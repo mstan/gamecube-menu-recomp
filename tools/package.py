@@ -8,6 +8,7 @@ import sys
 import zipfile
 
 from build import ENGINE, ROOT, git
+from shared_workflow import workflow
 
 sys.path.insert(0, str(ENGINE / "tools"))
 from common import digest
@@ -27,7 +28,8 @@ def package(work, archive):
     if git("-C", ENGINE, "rev-parse", "HEAD") != git("-C", ROOT, "rev-parse", "HEAD:gcnllr"):
         raise ValueError("The engine checkout differs from the committed submodule pin")
 
-    executable = Path(host["executable"])
+    closure = workflow.artifact_closure(work / "recompcore-system/native-build.json")
+    executable = Path(closure["executable"]["path"])
     dlls = ("gcnllr-native-gx.dll", "SDL3.dll", "webgpu_dawn.dll", "libpng16.dll",
             "zlib1.dll", "dxil.dll", "dxcompiler.dll")
     if sorted(dlls) != sorted(host["runtime_libraries"]):
@@ -36,8 +38,6 @@ def package(work, archive):
     files = {"GameCube Menu.exe": launcher}
     for name, sha in {executable.name: host["sha256"], **host["runtime_libraries"]}.items():
         path = executable.parent / name
-        if digest(path) != sha:
-            raise ValueError(f"Runtime artifact differs from the build receipt: {name}")
         files[f"runtime/{name}"] = path
     identity = {
         "source": git("-C", ROOT, "rev-parse", "HEAD"),

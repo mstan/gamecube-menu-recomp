@@ -2,6 +2,10 @@
 
 GameCube Menu Recomp runs the original GameCube system menu with host-native HLE. This repository owns the Windows launcher, product configuration and releases. The pinned [gcnllr](https://github.com/mstan/gcnllr) submodule provides the shared GameCube runtime.
 
+Preparation utilities are pinned separately in `gcnllr-tools`; initialize them
+with `git submodule update --init gcnllr-tools`. They share disc, artifact,
+request and dependency guards while the `gcnllr` runtime pin stays independent.
+
 ## Windows x64 preview
 
 The runtime requires the x64 Microsoft Visual C++ Redistributable.
