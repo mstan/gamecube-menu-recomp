@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+from shared_workflow import workflow
 
 ROOT = Path(__file__).resolve().parents[1]
 ENGINE = ROOT / "gcnllr"
@@ -18,16 +19,7 @@ def git(*args):
 
 
 def prepare_recompcore(work):
-    lock = ENGINE / "third_party/bluewake/config/dependencies.lock.json"
-    pin = next(item for item in json.loads(lock.read_text())["dependencies"] if item["id"] == "recompcore")
-    target = work / "dependencies/recompcore"
-    if not target.exists():
-        target.mkdir(parents=True)
-        subprocess.run(["git", "-C", target, "init"], check=True)
-        subprocess.run(["git", "-C", target, "fetch", "--depth", "1", pin["url"], pin["sha"]], check=True)
-        subprocess.run(["git", "-C", target, "checkout", "--detach", "FETCH_HEAD"], check=True)
-    if git("-C", target, "rev-parse", "HEAD") != pin["sha"]:
-        raise ValueError(f"RecompCore differs from the engine's lock in {target}")
+    return workflow.prepare_dependency(ENGINE, work, 'recompcore')
 
 
 def build_launcher(work, jobs):
