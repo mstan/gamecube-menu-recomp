@@ -17,6 +17,7 @@
     "executable": "GameCube Menu",
     "profile_name": "GameCubeMenuRecomp",
     "receipt": "gamecube-menu-build.json",
+    "cover": "art/menu.png",
     "players": 4,
     "widescreen": false,
     "netplay": false
