@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "gamecube-menu",
+  "name": "GameCube Menu",
+  "version": "0.1.0",
+  "input": {
+    "kind": "ipl",
+    "size": 2097152,
+    "sha256": "d32721f136943f8d8a5e6e38de6e9cc216492d4e21dee111176b8f13c9d85866"
+  },
+  "build": {
+    "recipe": "firmware-native",
+    "firmware_providers": ".",
+    "firmware_services": "sdk"
+  },
+  "application": {
+    "executable": "GameCube Menu",
+    "profile_name": "GameCubeMenuRecomp",
+    "receipt": "gamecube-menu-build.json",
+    "cover": "art/menu.png",
+    "players": 4,
+    "widescreen": false,
+    "netplay": false
+  }
+}

@@ -1,33 +1,34 @@
-# GameCube Menu Recomp
+# GameCube Menu
 
-GameCube Menu Recomp runs the original GameCube system menu with host-native HLE. This repository owns the Windows launcher, product configuration and releases. The pinned [gcnllr](https://github.com/mstan/gcnllr) submodule provides the shared GameCube runtime.
+The original GameCube menu, using gcnllr's shared launcher and native runtime.
+Choose your original 2 MiB IPL in the launcher, then Play. The supported IPL
+has SHA-256 `d32721f136943f8d8a5e6e38de6e9cc216492d4e21dee111176b8f13c9d85866`.
+No disc or other firmware files are needed. Native memory-card saves and
+settings stay in the player's profile.
 
-Preparation utilities are pinned separately in `gcnllr-tools`; initialize them
-with `git submodule update --init gcnllr-tools`. They share disc, artifact,
-request and dependency guards while the `gcnllr` runtime pin stays independent.
+The title supplies its identity and IPL acceleration hooks. gcnllr owns the
+launcher, original-firmware derivation, runtime, build and packaging. The
+engine's explicit LLE alternatives remain available to developers.
 
-## Windows x64 preview
+Developers clone recursively and use the engine entry:
 
-The runtime requires the x64 Microsoft Visual C++ Redistributable.
-
-1. Extract the ZIP from [Releases](https://github.com/mstan/gamecube-menu-recomp/releases).
-2. Open **GameCube Menu.exe** and select your original 2 MiB IPL image and the matching BIOS CPU module built locally with the instructions below.
-3. Select **Open GameCube Menu**. Use a controller to navigate the stock menu.
-
-The launcher keeps paths, SRAM, runtime logs and the graphics cache under `%LOCALAPPDATA%\GameCube Menu Recomp`. To use an existing raw memory card, place a copy of it in that folder as `MemoryCardA.raw` or `MemoryCardB.raw` before launching.
-
-The preview accepts the IPL with SHA-256 `d32721f136943f8d8a5e6e38de6e9cc216492d4e21dee111176b8f13c9d85866`. Firmware provisioning currently requires a verified complete generation as described in the [gcnllr firmware pipeline](gcnllr/docs/BIOS-NATIVE-PIPELINE.md). The launcher takes the module built from that private generation. Releases contain the launcher, host runtime and libraries. Keep the original IPL, generated code and BIOS module in your local work directory.
-
-## Build and package
-
-Use Windows x64 with Python 3.10 or later, Visual Studio C++ with Clang, CMake, Ninja, and access to the pinned Git submodules. Build with the original complete `native/generated` directory, before any caller-service or block preparation.
-
-```powershell
-git submodule update --init --recursive
-python -B tools/build.py --work-root G:/Temp/GameCubeMenuBuild --firmware-native G:/PrivateIPLBuild/native/generated
-python -B tools/package.py --work-root G:/Temp/GameCubeMenuBuild --out G:/Temp/GameCube-Menu-Windows-x64-HLE.zip
+```sh
+python gcnllr/tools/title.py --title title.json build --bios ORIGINAL_IPL --work-root BUILD --quality release
+python gcnllr/tools/title.py --title title.json package --work-root BUILD --output PACKAGE
 ```
 
-The BIOS module is `bios-module/gcnllr-bios-cpu.dll` under the work root. The build wrapper also accepts `--target firmware` to build the module for an existing release. The firmware builder requires fresh module output directories for each build.
+Windows source builds need Python 3.10+, CMake, Ninja, a supported C/C++
+toolchain and network access to the pinned public source dependencies and
+application-local Python runtime. Players install no development tools.
+Player packaging currently supports Windows x64; other platform bundles have
+not been qualified. Packaging only accepts clean default-branch source and
+Release player builds.
 
-The launcher source is MIT licensed. Runtime components retain their respective licenses and notices, including GPL-covered components. The runtime source is the pinned engine and its dependencies. Release archives include their notices and exact revisions in `build.json`.
+`hooks/` and `src/` contain this IPL's provider bodies; `qa/`, `tests/` and
+`docs/BIOS*.md` retain its development checks and history. They are not a
+second player launcher or build pipeline. For developer checks, put
+`gcnllr/tools`, `hooks` and `qa` on the process-local Python import path.
+
+The earlier engine BIOS visual/audio/control acceptance remains historical
+evidence. This new title integration has source review only; no new gameplay,
+audio, release or platform acceptance is claimed.
