@@ -1117,7 +1117,7 @@
         "status": "work_removal_verified_runtime_gains_provisional",
         "kind": "firmware_menu",
         "report": "docs/BIOS-LOAD-RESULTS.md",
-        "raw": "G:/Temp/Codex/gcnllr/diagnostics/services352-owner-providers/campaign-results.json",
+        "raw": "services352-owner-providers/campaign-results.json",
         "promote": false
       }
     },

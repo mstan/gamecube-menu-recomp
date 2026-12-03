@@ -3,6 +3,7 @@
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -84,20 +85,23 @@ class FirmwareServices(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'source differs'):firmware_identity(target)
 
     def test_existing_native_provider_contracts_on_current_cpu_abi(self):
-        compiler=Path('C:/msys64/mingw64/bin/gcc.exe')
-        dependency=Path('G:/Temp/Codex/gcnllr/dependencies/recompcore/GXRuntime')
-        overlay=Path('G:/Temp/Codex/gcnllr/recompcore-system/memory-ownership/include')
-        if not compiler.is_file() or not (dependency/'include/core/cpu.h').is_file() or not overlay.is_dir():
+        # Private inputs come from the environment; nothing here names a machine.
+        located=shutil.which('gcc');named=[os.environ.get(name) for name in
+            ('GCN_MENU_TEST_GXRUNTIME','GCN_MENU_TEST_CPU_OVERLAY')]
+        if not located or not all(named):
+            self.skipTest('Private pinned native CPU headers and compiler required')
+        compiler=Path(located);dependency,overlay=map(Path,named)
+        if not (dependency/'include/core/cpu.h').is_file() or not overlay.is_dir():
             self.skipTest('Private pinned native CPU headers and compiler required')
         with tempfile.TemporaryDirectory(prefix='gcnllr-bios-services-') as temporary:
             out=Path(temporary);prepare(out);(out/'support.c').write_text(SUPPORT)
             env=dict(os.environ);env['PATH']=str(compiler.parent)+os.pathsep+env.get('PATH','')
             common=[str(compiler),'-std=c11','-O2','-ffp-contract=off','-Werror=implicit-function-declaration',
-                    '-I'+str(out),'-I'+str(ROOT/'include'),'-I'+str(overlay),
+                    '-I'+str(out),'-I'+str(ROOT/'gcnllr/include'),'-I'+str(overlay),
                     '-I'+str(dependency/'include'),'-I'+str(dependency/'src/core')]
             sources=[out/'ipl_math.c',out/'ipl_gx.c',out/'ipl_font.c',out/'support.c',
-                     ROOT/'src/firmware_services/bridge.c',ROOT/'src/recompcore/memory_access.c']
-            fixture=Path('G:/Temp/Codex/gcnllr/recompcore-system/firmware-d32721f13694/complete-9d8c13de0cad/descrambled.bin')
+                     ROOT/'src/firmware_services/bridge.c',ROOT/'gcnllr/src/recompcore/memory_access.c']
+            fixture=Path(os.environ.get('GCN_MENU_TEST_DESCRAMBLED_IPL') or out/'no-private-fixture')
             for name,spans in ((n,s) for n in ('math','gx','font','bridge','access','budget','writer') for s in (0,1)):
                 with self.subTest(provider=name,spans=spans):
                     source=out/(name+'_contract.c')
