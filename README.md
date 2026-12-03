@@ -29,6 +29,18 @@ Release player builds.
 second player launcher or build pipeline. For developer checks, put
 `gcnllr/tools`, `hooks` and `qa` on the process-local Python import path.
 
+The four IPL provider contracts and the staged-GX contract have an explicit
+component-only target, without an original IPL or player build:
+
+```sh
+cmake -S . -B BUILD/contracts -DGCN_MENU_CONTRACTS_ONLY=ON
+cmake --build BUILD/contracts --target menu-contracts
+ctest --test-dir BUILD/contracts -R '^native_ipl_.*_contract$' --output-on-failure
+```
+
+The deferred SDK attachment check is `tests/test_sdk_attachment.py`; set
+`GCN_MENU_TEST_GXRUNTIME` to the pinned developer CPU source before running it.
+
 The earlier engine BIOS visual/audio/control acceptance remains historical
 evidence. This new title integration has source review only; no new gameplay,
 audio, release or platform acceptance is claimed.
