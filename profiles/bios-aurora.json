@@ -1,0 +1,10 @@
+{
+  "id": "bios-aurora",
+  "implementation": "native IPL CPU and devices with upstream Aurora display/input",
+  "boot_route": "reset-bs1-bs2-ipl-menu",
+  "selection": "build-time",
+  "cpu": "compiled original IPL and title-owned SDK providers, with counted interpreter fallback",
+  "graphics": "shared native GX and Aurora display/input",
+  "hle_scope": "default native CPU, graphics and audio providers; explicit developer LLE alternatives retained",
+  "qualification": "New title integration has source review only; prior engine BIOS acceptance is retained in docs"
+}
