@@ -10,6 +10,12 @@ The title supplies its identity and IPL acceleration hooks. gcnllr owns the
 launcher, original-firmware derivation, runtime, build and packaging. The
 engine's explicit LLE alternatives remain available to developers.
 
+`title.json` `build.selections` declares the menu's native recipe: the BIOS
+CPU module with its local SDK/GX services and behaviour blocks, native memory
+spans, GPU-owned copies in single frame packets, one-copy GX and persistent
+geometry. The shared build makes the BIOS module and fails if any selection is
+not honoured.
+
 Developers clone recursively and use the engine entry:
 
 ```sh

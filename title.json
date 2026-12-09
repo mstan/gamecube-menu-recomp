@@ -11,7 +11,21 @@
   "build": {
     "recipe": "firmware-native",
     "firmware_providers": ".",
-    "firmware_services": "sdk"
+    "selections": {
+      "sdk": "hle",
+      "dsp": "hle",
+      "firmware_cpu": "module",
+      "firmware_services": "module-native",
+      "firmware_blocks": "behaviour",
+      "firmware_access": "spans",
+      "memory_cache": "visible",
+      "service_stack": "native-memory",
+      "gx_worker": "synchronous",
+      "gx_copies": "gpu-owned",
+      "gx_frame_packets": true,
+      "gx_one_copy": true,
+      "persistent_geometry": true
+    }
   },
   "application": {
     "executable": "GameCube Menu",
