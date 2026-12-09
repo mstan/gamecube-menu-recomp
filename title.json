@@ -14,7 +14,9 @@
     "selections": {
       "sdk": "hle",
       "dsp": "hle",
-      "firmware_services": "sdk",
+      "firmware_cpu": "module",
+      "firmware_services": "module-native",
+      "firmware_blocks": "behaviour",
       "firmware_access": "spans",
       "memory_cache": "visible",
       "service_stack": "native-memory",

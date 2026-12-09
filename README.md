@@ -10,13 +10,18 @@ The title supplies its identity and IPL acceleration hooks. gcnllr owns the
 launcher, original-firmware derivation, runtime, build and packaging. The
 engine's explicit LLE alternatives remain available to developers.
 
-`title.json` `build.selections` declares the menu's native recipe: native SDK
-services with memory spans, visible memory epochs, the native memory service
-stack, GPU-owned copies in single frame packets, one-copy GX and persistent
-geometry. The shared build fails if any selection is not honoured. The earlier
-BIOS CPU module (`firmware_cpu: module`, its local services and behaviour
-blocks) returns once the shared build derives the complete firmware
-generation from the IPL.
+`title.json` `build.selections` declares the menu's native recipe:
+- the BIOS CPU module, with its local SDK/GX services and behaviour blocks;
+- native memory spans and visible memory epochs;
+- the native memory service stack;
+- GPU-owned copies in single frame packets;
+- one-copy GX and persistent geometry.
+
+To build the module, gcnllr first captures a headless reset boot of your own
+IPL on the reference machine. That capture also needs `dsp_rom.bin` and
+`dsp_coef.bin` beside `ipl.bin`. gcnllr then compiles the complete firmware
+generation. The build fails if any selection is not honoured. Nothing derived
+from the IPL is committed.
 
 Developers clone recursively and use the engine entry:
 
