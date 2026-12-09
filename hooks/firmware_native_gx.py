@@ -15,6 +15,7 @@ ROOT=Path(__file__).resolve().parents[1]
 from firmware_module import imported
 from firmware_blocks import transform,LEAN_MARK
 
+RETIRED=re.compile(r'^[ \t]*/\* native-retired \*/ if\(ctx->external_user_data\)\+\+\*\(u64\*\)ctx->external_user_data;\n',re.M)
 IPL='d32721f136943f8d8a5e6e38de6e9cc216492d4e21dee111176b8f13c9d85866'
 DESCRAMBLED='bf6420c915705c41675f4922f082685a4aff4fad16ab75bc51b2ea8c631554e7'
 ENTRIES=(0x8134C5EC,0x8134C178,0x8134D428,0x8134D4A0,0x8134DAC8,
@@ -166,6 +167,12 @@ def prepare(generated:Path,out:Path,*,closures:bool=False):
                 self.chunks[start]=chunk
             return self.chunks[start]
         def transform(self,native,chunk,leader,text,from_copy):
+            # The engine's firmware sources count each retired native
+            # instruction in the CPU view (tools/native_system.py). A
+            # whole-function replay has no CPU view; its calls are counted by
+            # the native services instead, so the per-instruction count is not
+            # carried into it.
+            text=RETIRED.sub('',text)
             if closures:
                 loop_heads={int(folder.name.split('-')[1],16) for rows in loop_views.values() for folder,_ in rows}
                 for transfer in re.finditer(r'    ctx->pc = 0x([0-9A-F]{8})u;\n    return;\n',text):
