@@ -1,5 +1,11 @@
 # GameCube Menu
 
+[**Download GameCube Menu for Windows x64**](https://github.com/mstan/gamecube-menu-recomp/releases/download/v0.1.1/GameCube-Menu-Windows-x64-HLE.zip) · [Explore gcnllr](https://github.com/mstan/gcnllr)
+
+Extract the ZIP and open **GameCube Menu.exe**. You’ll need your own GameCube IPL.
+
+<img src="docs/preview/main.jpg" width="49%" alt="GameCube Menu"> <img src="docs/preview/memory-card.jpg" width="49%" alt="Memory Card screen">
+
 The original GameCube menu, using gcnllr's shared launcher and native runtime.
 Choose your original 2 MiB IPL in the launcher, then Play. The supported IPL
 has SHA-256 `d32721f136943f8d8a5e6e38de6e9cc216492d4e21dee111176b8f13c9d85866`.
@@ -54,6 +60,12 @@ ctest --test-dir BUILD/contracts -R '^native_ipl_.*_contract$' --output-on-failu
 The deferred SDK attachment check is `tests/test_sdk_attachment.py`; set
 `GCN_MENU_TEST_GXRUNTIME` to the pinned developer CPU source before running it.
 
-The earlier engine BIOS visual/audio/control acceptance remains historical
-evidence. This new title integration has source review only; no new gameplay,
-audio, release or platform acceptance is claimed.
+---
+
+<p align="center">
+  <sub><b>R.A.I.D. — Retro AI Development</b> · a Discord for AI-assisted retro reverse-engineering, decomp &amp; recomp</sub>
+</p>
+
+<p align="center">
+  <a href="https://discord.gg/Ad9BwSzctP"><img src=".github/raid-discord.png" alt="Join the Retro AI Development (R.A.I.D.) Discord" width="200"></a>
+</p>
